@@ -255,7 +255,9 @@ function drawShip(ctx, game, cam) {
   }
   ctx.rotate(ship.angle);
   if (ship.thrusting) {
-    const flick = 14 + Math.random() * 12;
+    // Deterministic flicker: a function of world time, so a staged screenshot of the
+    // same seed always shows the same flame, while live play still flickers.
+    const flick = 14 + 10 * (0.5 + 0.5 * Math.sin(game.world.time * 13 + 1.7));
     const flame = ctx.createLinearGradient(-14, 0, -14 - flick, 0);
     flame.addColorStop(0, 'rgba(255, 210, 110, 0.95)');
     flame.addColorStop(1, 'rgba(255, 90, 30, 0)');
